@@ -1,0 +1,155 @@
+html {
+    font-family: 'Montserrat', sans-serif;
+}
+
+#app{
+    display: flex;
+    flex-direction: column;
+}
+
+#painel {
+    width:auto;
+    height: 200px;
+    box-shadow:50px;
+    margin: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    align-items: center;
+    display: flex;
+    justify-content: space-around;
+
+}
+
+#jogador{
+    width: 500px;
+    height: 120px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#monstro {
+    width: 500px;
+    height: 120px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.lifebar {
+    border: 2px solid black;
+    width: 350px;
+    height: 20px;
+}
+
+.lifebar-progress {
+    width: 350px;
+    height: 20px;
+    background-color: greenyellow;
+}
+
+.lifebar-progress.danger {
+    background-color: red;
+}
+
+#acoes {
+    width:auto;
+    height: 100px;
+    margin: 15px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+}
+
+.bottoes {
+    border: none;
+    width: fit-content;
+    height: 30px;
+    align-content: center;
+    border-radius: 3px;
+    font-weight: 600;
+    color: white;
+}
+
+#atacar{
+    background-color: red;
+}
+
+#spatacar {
+    background-color: blueviolet;
+}
+
+#curar {
+    background-color: green;
+}
+
+#fugir{
+    background-color: gray;
+}
+
+#iniciarJogo{
+    background-color: rgb(2, 57, 88);
+}
+
+#resultado{
+    width: auto;
+    height:fit-content auto;
+    margin: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+#resultado.vitoria {
+    color: green;
+}
+
+#resultado.derrota {
+    color: red;
+}
+
+#historico {
+    width: auto fit-content;
+    margin: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+.danoMonstro {
+    background-color: #ff0000aa;
+    width: 800px;
+    height: 100px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.danoJogador {
+    background-color: #0000ffaa;
+    width: 800px;
+    height: 100px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.curaJogador {
+    background-color: #009400aa;
+    width: 800px;
+    height: 100px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+

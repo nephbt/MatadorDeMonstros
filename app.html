@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@2"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Matador de monstros</title>
+</head>
+<body>
+    <div id="app"> 
+        <div id="painel">
+            <div id="jogador">
+                <h2>Jogador</h2>
+                <div class="lifebar">
+                    <div class="lifebar-progress" :class="{danger: playerLife <20}" :style="{ width: playerLife + '%' }"></div>
+                    <p>{{ playerLife }}%</p>
+                </div>
+            </div>
+
+            <div id="monstro">
+                <h2>Monstro</h2>
+                <div class="lifebar">
+                    <div class="lifebar-progress" :class="{danger: monsterLife <20}" :style="{ width: monsterLife + '%' }"></div>
+                    <p>{{ monsterLife }}%</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultado" :class="{derrota: playerLife <= 0, vitoria: monsterLife <= 0}" v-if="hasResult">
+            <p class="derrota" v-if="playerLife <= 0">Você perdeu :(</p>
+            <p class="vitoria" v-else-if="monsterLife <= 0">Você ganhou ;)</p>
+        </div>
+
+        <div id="acoes">
+            <template v-if="running"> 
+                <button id="atacar" class="bottoes" @click="attack">Atacar</button>
+                <button id="spatacar" class="bottoes" @click="spAttack">Ataque Especial</button>
+                <button id="curar" class="bottoes" @click="heal">Curar</button>
+                <button id="fugir" class="bottoes" @click="running = false">Fugir</button>
+                
+            </template>
+            
+            <button v-else id="iniciarJogo" class="bottoes" @click="resetGame">Iniciar Jogo</button>
+        </div>
+
+        <div id="historico" v-if="logs.length">
+            <div v-for="log in logs" :class="log.tipo">
+                <p v-if="log.autor">{{ log.autor }} causou {{ log.valor }} pontos de dano </p>
+                <p v-else> Jogador curou-se em {{ log.valor }} pontos de vida </p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
